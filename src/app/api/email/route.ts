@@ -5,6 +5,13 @@ import { EmailParams } from "@/types";
 
 export async function POST(request: NextRequest) {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return new Response(JSON.stringify({ error: "環境変数GEMINI_API_KEYが設定されていません" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     const body: EmailParams = await request.json();
 
     if (!body.subject || !body.context) {

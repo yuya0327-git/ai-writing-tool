@@ -59,12 +59,16 @@ export const BlogOutput: React.FC<BlogOutputProps> = ({
               ul: ({ node, ...props }) => <ul className="list-disc list-inside mb-3" {...props} />,
               ol: ({ node, ...props }) => <ol className="list-decimal list-inside mb-3" {...props} />,
               li: ({ node, ...props }) => <li className="mb-1" {...props} />,
-              code: ({ node, inline, ...props }) =>
-                inline ? (
-                  <code className="bg-gray-100 px-2 py-1 rounded text-sm" {...props} />
-                ) : (
+              code: ({ ...props }) => {
+                const children = props.children as string;
+                const isMultiline = children?.includes('\n');
+                return isMultiline ? (
                   <code className="block bg-gray-100 p-2 rounded mb-3 overflow-x-auto" {...props} />
-                ),
+                ) : (
+                  <code className="bg-gray-100 px-2 py-1 rounded text-sm" {...props} />
+                );
+              },
+              pre: ({ ...props }) => <pre className="bg-gray-100 rounded mb-3 overflow-x-auto" {...props} />,
             }}
           >
             {output}

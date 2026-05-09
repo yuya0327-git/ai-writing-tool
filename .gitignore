@@ -9,3 +9,9 @@
 # Claude Code — local overrides (do not commit)
 .claude/settings.local.json
 node_modules
+
+# Next.js
+.next
+out
+dist
+.turbo

@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+
+# Environment and secrets (applies repo-wide for common filenames)
+.env
+.env.local
+.env.*.local
+
+# Claude Code — local overrides (do not commit)
+.claude/settings.local.json
+node_modules
